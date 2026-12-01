@@ -1,0 +1,87 @@
+table 'RFM segments measures'
+	lineageTag: 443bc702-c03a-4c2a-b734-28dd6f8301a3
+
+	measure 'Scored customers' =
+			
+			CALCULATE (
+			    COUNTROWS ( dim_customer ),
+			    KEEPFILTERS ( dim_customer[rfm_segment] <> "7 Not scored" )
+			)
+		formatString: #,0
+		lineageTag: 5b71bed6-fa40-467b-8081-1073ea68b6da
+
+	measure 'Segment value' =
+			
+			CALCULATE (
+			    SUM ( dim_customer[rfm_monetary] ),
+			    KEEPFILTERS ( dim_customer[rfm_segment] <> "7 Not scored" )
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: f5a520b1-aa06-4d41-a328-af287bc2807d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Segment value share' =
+			
+			DIVIDE ( [Segment value], CALCULATE ( [Segment value], REMOVEFILTERS ( dim_customer[rfm_segment] ) ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 99901082-5fe8-42c4-b4d9-c012e5bd3e8a
+
+	measure 'Segment customer share' =
+			
+			DIVIDE ( [Scored customers], CALCULATE ( [Scored customers], REMOVEFILTERS ( dim_customer[rfm_segment] ) ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 32322fcc-06ae-486f-b3dd-62e13d593d91
+
+	measure 'Avg recency days' =
+			
+			CALCULATE (
+			    AVERAGE ( dim_customer[rfm_recency_days] ),
+			    KEEPFILTERS ( dim_customer[rfm_segment] <> "7 Not scored" )
+			)
+		formatString: 0
+		lineageTag: dd3ccb6f-dbd5-4330-ac33-dbf03575c565
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Backtest return rate' =
+			
+			DIVIDE ( SUM ( rfm_backtest[returned_customers] ), SUM ( rfm_backtest[customers] ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1ea00b0b-3c71-4794-86cb-e810836d60b5
+
+	measure 'Backtest CI low' = SELECTEDVALUE ( rfm_backtest[ci_low_pct] ) / 100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 79e8a61f-5ac0-493d-a469-40f37d21565f
+
+	measure 'Backtest CI high' = SELECTEDVALUE ( rfm_backtest[ci_high_pct] ) / 100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 449ac7aa-1fd8-4dc1-896e-e46c33b614b1
+
+	measure 'Segment row colour' =
+			
+			IF ( SELECTEDVALUE ( dim_customer[rfm_segment] ) = "5 Lapsed higher-value", "#FDE8DC", "#FFFFFF" )
+		lineageTag: 65dcd8df-ce50-4c32-a49a-04cd6ffa4644
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: d7cf387b-c1d3-46a3-b958-c54aecb1359c
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'RFM segments measures' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

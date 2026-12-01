@@ -1,0 +1,41 @@
+table 'Cohort retention measures'
+	lineageTag: 5e7833fb-7b0f-4b98-8bf6-985ec5ba36b1
+
+	measure 'Retention (weighted)' =
+			
+			VAR N = SELECTEDVALUE ( 'Months since first'[Month] )
+			VAR Active = SUM ( cohort_retention[active_customers] )
+			VAR Eligible =
+			    CALCULATE (
+			        SUM ( cohort_retention[cohort_size] ),
+			        REMOVEFILTERS ( 'Months since first' ),
+			        cohort_retention[months_since_first] = 0,
+			        KEEPFILTERS ( cohort_retention[cohort_month] <= EDATE ( DATE ( 2018, 8, 1 ), - N ) )
+			    )
+			RETURN
+			    DIVIDE ( Active + 0, Eligible )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 641b4da7-84e8-4143-9d0b-1d1f306cc9da
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: de2e6276-b716-4500-ac0d-13ecb4e8273a
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cohort retention measures' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

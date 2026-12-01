@@ -1,0 +1,55 @@
+table 'Repeat drivers measures'
+	lineageTag: 11492d49-8ec4-4eab-b130-1942b7b16427
+
+	measure 'Driver repeat rate' =
+			
+			DIVIDE ( SUM ( repeat_drivers[repeat_customers] ), SUM ( repeat_drivers[customers] ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5f9471c5-6d9e-4343-bf8a-bc0b7babafa4
+
+	measure 'Driver CI low' = SELECTEDVALUE ( repeat_drivers[ci_low_pct] ) / 100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 739b6d6a-1bbc-4515-9094-da1ec5f3fc90
+
+	measure 'Driver CI high' = SELECTEDVALUE ( repeat_drivers[ci_high_pct] ) / 100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3182ba47-417a-4737-aa81-202f0b719012
+
+	measure 'Driver overall rate' =
+			
+			CALCULATE ( [Driver repeat rate], REMOVEFILTERS ( repeat_drivers ), repeat_drivers[factor] = "All customers" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a1986166-ed90-440d-8a3c-95b895b8df12
+
+	measure 'Driver title' =
+			
+			"Repeat within 180 days by " & LOWER ( SELECTEDVALUE ( repeat_drivers[factor], "factor" ) )
+		lineageTag: e5f1530d-70bb-4b51-8503-46c992f1c1f2
+
+	measure 'Driver text colour' =
+			
+			IF ( [Driver repeat rate] > [Driver overall rate], "#D9480F", "#52606D" )
+		lineageTag: aaac5d51-3f95-43a9-b313-c13aba048d1b
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: 4f4af12c-4e37-47fe-a23a-0d0beec919dc
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Repeat drivers measures' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

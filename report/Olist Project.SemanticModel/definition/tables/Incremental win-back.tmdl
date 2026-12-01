@@ -1,0 +1,27 @@
+table 'Incremental win-back'
+	lineageTag: 4881beb0-8d27-4974-9297-b95af9a0abd3
+
+	measure 'Incremental win-back Value' = SELECTEDVALUE('Incremental win-back'[Incremental win-back], 0.005)
+		lineageTag: 2c4b18af-ddd9-4b22-ad37-789b32cf40af
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Incremental win-back'
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e3084cc5-616d-481a-a9e6-ff7c0bae9f05
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Incremental win-back' = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.03, 0.0025)
+
+	annotation PBI_Id = eb7ce53a4e134aa3aa8e2d883fdae774
+

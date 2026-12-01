@@ -1,0 +1,66 @@
+table 'What If Measures'
+	lineageTag: c245ad31-070c-4952-a653-3b000861bf3e
+
+	measure 'Return value per repeat customer' =
+			
+			DIVIDE (
+			    CALCULATE ( [Value (reported cohorts)], purchase_orders[purchase_day_number] >= 2 ),
+			    [Repeat customers]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 927068f7-3a04-4996-9a44-3ce3e1a882b3
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Win-back pool' =
+			
+			CALCULATE ( [Scored customers], dim_customer[rfm_segment] = "5 Lapsed higher-value" )
+		formatString: #,0
+		lineageTag: 58ef6e95-e9dd-4526-9e30-6368bd507ef4
+
+	measure 'Extra customers (full pool)' = [Win-back pool] * [Incremental win-back Value]
+		formatString: 0
+		lineageTag: 64e81357-1dab-46e2-add6-5ade1c9d2a9a
+
+	measure 'Extra value (full pool)' = [Extra customers (full pool)] * [Return value per repeat customer]
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 33a881b0-4c24-4b09-b54c-23ae4c0a1217
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Extra value (50/50 test arm)' = [Extra value (full pool)] / 2
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 2471fad9-e555-40f6-ae0e-17e3ed89834d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Gross value per contacted customer' =
+			
+			[Incremental win-back Value] * [Return value per repeat customer]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 069fa79b-b142-47a8-8d38-79ce03f17ee6
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: 53723c9c-6438-4995-8f71-c2934942de72
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'What If Measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Coluna 1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

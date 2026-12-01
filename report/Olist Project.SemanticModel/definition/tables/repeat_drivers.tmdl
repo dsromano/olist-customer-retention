@@ -1,0 +1,78 @@
+table repeat_drivers
+	lineageTag: a5bba985-c819-4403-a5f0-14f93fe1f235
+
+	column factor
+		dataType: string
+		lineageTag: 14d167a4-da7b-400a-99ee-2da5c1252d04
+		summarizeBy: none
+		sourceColumn: factor
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		lineageTag: 89047cb5-18f9-499a-82b5-a6e1f24d7c30
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: f10b0131-4114-4cc0-a105-da8bd932cc5d
+		summarizeBy: sum
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column repeat_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 76a4ab2d-e7b9-476a-b5d6-09b36d20dc56
+		summarizeBy: sum
+		sourceColumn: repeat_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column repeat_rate_pct
+		dataType: double
+		lineageTag: cb5f09d9-31b6-43bf-ab3c-450d4c8499ae
+		summarizeBy: sum
+		sourceColumn: repeat_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_low_pct
+		dataType: double
+		lineageTag: c69180b4-22c5-4275-916e-c96bbb671dde
+		summarizeBy: sum
+		sourceColumn: ci_low_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_high_pct
+		dataType: double
+		lineageTag: fce71f0a-c435-43a6-9e73-b52211f888d7
+		summarizeBy: sum
+		sourceColumn: ci_high_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition repeat_drivers = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "olist"),
+				    analytics_repeat_drivers = Fonte{[Schema="analytics",Item="repeat_drivers"]}[Data]
+				in
+				    analytics_repeat_drivers
+
+	annotation PBI_ResultType = Table
+

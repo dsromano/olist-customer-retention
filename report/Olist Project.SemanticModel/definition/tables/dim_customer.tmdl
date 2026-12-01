@@ -1,0 +1,297 @@
+table dim_customer
+	lineageTag: a5094755-4618-4bdc-8778-29a82843eade
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: ce2625ae-93a2-4adb-934f-6ad7c02e4da9
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 399a68dd-72a1-4d5d-adf9-48268f715aef
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9bfbb23c-b0b5-49df-bac1-47add1274a45
+		summarizeBy: none
+		sourceColumn: first_purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cf4e6181-af80-44c3-8328-c36a86ce3ac1
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column second_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 37be0126-2568-45a7-8980-b5127f7bd839
+		summarizeBy: none
+		sourceColumn: second_purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 59774f48-a318-48fb-b8c4-c775918f18e3
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 44048822-6f08-4906-ac35-2ddce11d7962
+		summarizeBy: sum
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 533f6bda-bb4b-4dae-9cda-c23f406fdf52
+		summarizeBy: sum
+		sourceColumn: purchase_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_value
+		dataType: double
+		lineageTag: 6db6ce45-4da2-40bd-a7b5-a69e8b27fa1a
+		summarizeBy: sum
+		sourceColumn: total_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_reported_cohort
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 22cf9850-1c64-416d-8cc3-7ddb31f7f3f4
+		summarizeBy: none
+		sourceColumn: is_reported_cohort
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_repeat
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 884eccd0-7bd3-494b-9f82-bf222817f020
+		summarizeBy: none
+		sourceColumn: is_repeat
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_to_second_purchase
+		dataType: int64
+		formatString: 0
+		lineageTag: ce8f6d79-dd78-4f8f-ae78-76cbb0166178
+		summarizeBy: sum
+		sourceColumn: days_to_second_purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column repeat_within_180d
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f22b5644-43a3-43ec-8beb-bddbd2110717
+		summarizeBy: none
+		sourceColumn: repeat_within_180d
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_180d_followup
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d026acfb-8b61-4d47-8e2d-000e728e7c1d
+		summarizeBy: none
+		sourceColumn: has_180d_followup
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_id
+		dataType: string
+		lineageTag: d0a8d3ed-81e7-471b-983e-7a14141782ac
+		summarizeBy: none
+		sourceColumn: first_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_value
+		dataType: double
+		lineageTag: c8e7d88d-e248-4cf9-8fda-6fe5347b1ddf
+		summarizeBy: sum
+		sourceColumn: first_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column first_order_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b2e84de-cd33-447a-a03a-cee29761b02f
+		summarizeBy: sum
+		sourceColumn: first_order_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_category
+		dataType: string
+		lineageTag: 093d155e-6e2b-4b13-b593-0e36f67cd19c
+		summarizeBy: none
+		sourceColumn: first_order_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_payment_type
+		dataType: string
+		lineageTag: d06b42bd-6db9-4ff3-9720-219bc43fc9b6
+		summarizeBy: none
+		sourceColumn: first_order_payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 42da02b8-e752-4252-ba71-ed2d4a4868ef
+		summarizeBy: sum
+		sourceColumn: first_order_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_review_score
+		dataType: double
+		lineageTag: b376c0cb-84f7-42e6-87bb-ba93939dcfd8
+		summarizeBy: sum
+		sourceColumn: first_order_review_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column first_order_delivered
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 71fabc8c-895e-43d3-a190-35ebd58e42b2
+		summarizeBy: none
+		sourceColumn: first_order_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: c801753c-5f65-401e-a4f2-9bd1bd609a24
+		summarizeBy: sum
+		sourceColumn: first_order_delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 2774fc16-a203-43c3-9804-03c5acd1f4b0
+		summarizeBy: sum
+		sourceColumn: first_order_delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 17a4fc04-d6b1-4ec1-b69a-7160e6fcf768
+		summarizeBy: none
+		sourceColumn: first_order_is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: c3145bf6-129d-4e33-82bb-0313d9d9d17b
+		summarizeBy: sum
+		sourceColumn: rfm_recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: bf686aa9-ca0a-448c-9dda-aa9b150a3321
+		summarizeBy: sum
+		sourceColumn: rfm_frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_monetary
+		dataType: double
+		lineageTag: 1c105f77-c9aa-4e7c-8b91-f72835d12fa8
+		summarizeBy: sum
+		sourceColumn: rfm_monetary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column r_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 498b6e43-330b-45b9-98be-d5e0a049dd88
+		summarizeBy: sum
+		sourceColumn: r_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column m_score
+		dataType: int64
+		formatString: 0
+		lineageTag: c0c93e92-22b8-4765-b151-0f302167faca
+		summarizeBy: sum
+		sourceColumn: m_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_segment
+		dataType: string
+		lineageTag: 61008026-e9c5-40ef-9929-a015a6a3c738
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "olist"),
+				    analytics_dim_customer = Fonte{[Schema="analytics",Item="dim_customer"]}[Data]
+				in
+				    analytics_dim_customer
+

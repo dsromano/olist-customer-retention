@@ -1,0 +1,98 @@
+table 'Customers and repeat rate measures'
+	lineageTag: 348883a6-a747-4892-bf76-4c6c34e4e15c
+
+	measure Customers =
+			
+			CALCULATE ( COUNTROWS ( dim_customer ), dim_customer[is_reported_cohort] = TRUE () )
+		formatString: #,0
+		lineageTag: a0b0ba1b-4c75-4ccf-9181-3ee79049fb64
+
+	measure 'Repeat customers' =
+			
+			CALCULATE ( [Customers], dim_customer[is_repeat] = TRUE () )
+		formatString: #,0
+		lineageTag: d6174a03-3b98-4355-89b0-38b3093b9ebb
+
+	measure 'Repeat rate' =
+			
+			DIVIDE ( [Repeat customers], [Customers] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fc4e9109-e979-453a-8d39-31909a58e360
+
+	measure 'Customers 180d base' =
+			
+			CALCULATE ( [Customers], dim_customer[has_180d_followup] = TRUE () )
+		formatString: 0
+		lineageTag: e50f5bac-605d-4171-8d14-342e132e4a9b
+
+	measure 'Repeat 180d customers' =
+			
+			CALCULATE ( [Customers 180d base], dim_customer[repeat_within_180d] = TRUE () )
+		formatString: 0
+		lineageTag: 91d6a06f-57ff-4301-88e2-ba5e7c94e724
+
+	measure 'Repeat rate 180d' =
+			
+			DIVIDE ( [Repeat 180d customers], [Customers 180d base] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 52c0a3ad-bd18-4047-aef8-f73df4904efb
+
+	measure 'Repeat rate 180d CI low' =
+			
+			VAR n = [Customers 180d base]
+			VAR p = [Repeat rate 180d]
+			VAR z = 1.96
+			RETURN
+			    DIVIDE ( p + z ^ 2 / ( 2 * n ) - z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ), 1 + z ^ 2 / n )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 47706c7d-5d8f-4418-b4c2-2d40032f64cc
+
+	measure 'Repeat rate 180d CI high' =
+			
+			VAR n = [Customers 180d base]
+			VAR p = [Repeat rate 180d]
+			VAR z = 1.96
+			RETURN
+			    DIVIDE ( p + z ^ 2 / ( 2 * n ) + z * SQRT ( p * ( 1 - p ) / n + z ^ 2 / ( 4 * n ^ 2 ) ), 1 + z ^ 2 / n )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 39cf4cd5-229c-4399-b7d1-31d28a7605e4
+
+	measure 'Median days to 2nd purchase' =
+			
+			CALCULATE (
+			    MEDIAN ( dim_customer[days_to_second_purchase] ),
+			    dim_customer[is_reported_cohort] = TRUE (),
+			    dim_customer[is_repeat] = TRUE ()
+			)
+		formatString: 0
+		lineageTag: 34ea3dc6-0f15-4151-802d-ba80b48018af
+
+	measure 'Repeat 180d note' =
+			
+			"95% CI " & FORMAT ( [Repeat rate 180d CI low], "0.00%", "en-US" ) & "–"
+			    & FORMAT ( [Repeat rate 180d CI high], "0.00%", "en-US" )
+			    & " · " & FORMAT ( [Customers 180d base], "#,0", "en-US" ) & " customers"
+		lineageTag: b922b44a-0000-4773-90e6-0e4413e15f91
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: 0d759694-b189-415b-80a6-5838db0cdae7
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Customers and repeat rate measures' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

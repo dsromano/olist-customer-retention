@@ -1,0 +1,208 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a49d5eaf8112778550fa",
+  "position": {
+    "x": 648,
+    "y": 104,
+    "z": 1000,
+    "height": 368,
+    "width": 608,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Data window and RFM",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Each customer's full purchase history is used.",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Reported cohorts: first purchase 2017-01 to 2018-08.",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• 180-day comparisons use customers with full follow-up (first purchase on or before 2018-03-04).",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• RFM snapshot: 2018-09-01, start of day (purchases before this date).",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Boundaries: recency 95 / 180 / 271 / 384 days; monetary R$ 133.00 (score 4), R$ 208.97 (score 5).",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Recent = recency score 4–5 (last purchase within about 180 days). Higher-value = monetary score 4–5 (top 40% by spend, R$ 133.00 or more).",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Segments: 1 Active repeat (2+ days, recent) · 2 Lapsing repeat (2+ days, not recent) · 3 Recent higher-value · 4 Recent one-timer · 5 Lapsed higher-value · 6 Lapsed one-timer.",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Customers exactly at a boundary are split by a tie-breaker (246 customers at 180 days).",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• RFM counts 2,052 repeat customers; full history counts 2,053. One second purchase is on 2018-09-03, after the snapshot.",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Backtest: the same rules at 2017-12-01, 2018-01-15 and 2018-03-04, using only earlier purchases. ",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Return = any purchase from the snapshot date (start of day) for 180 days.",
+                    "textStyle": {
+                      "color": "#1f2933"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E4E7EB'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

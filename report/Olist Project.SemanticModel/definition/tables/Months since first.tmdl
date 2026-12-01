@@ -1,0 +1,17 @@
+table 'Months since first'
+	lineageTag: c9ac5b9b-27a0-46b7-a508-5bdf08d227e6
+
+	column Month
+		formatString: 0
+		lineageTag: 55b2ddfb-bd1b-4b48-b363-b680541edc6a
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Months since first' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 19, 1 )
+
+	annotation PBI_Id = 0d4213ceb5ef4430b62a24ad06cc19e0
+

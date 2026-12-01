@@ -1,0 +1,215 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 245,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "purchase_orders",
+          "nodeLineageTag": "5b767a1f-c69f-4cc2-bdb8-849c7ee462f5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 404
+          },
+          "nodeIndex": "dim_customer",
+          "nodeLineageTag": "a5094755-4618-4bdc-8778-29a82843eade",
+          "size": {
+            "height": 271,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 293,
+            "y": 0
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "dfa6244c-182e-443a-b727-d533154cdf11",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 571,
+            "y": 486
+          },
+          "nodeIndex": "cohort_retention",
+          "nodeLineageTag": "1d0a32df-a01c-45c6-a3ed-d077057a059a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 572,
+            "y": 0
+          },
+          "nodeIndex": "repeat_drivers",
+          "nodeLineageTag": "a5bba985-c819-4403-a5f0-14f93fe1f235",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1086,
+            "y": 76
+          },
+          "nodeIndex": "Customers and repeat rate measures",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1086,
+            "y": 187
+          },
+          "nodeIndex": "Orders and value measures",
+          "nodeLineageTag": "095e56f4-bdfd-4df7-bff5-4c084ba47827",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1328,
+            "y": 75
+          },
+          "nodeIndex": "Cohort retention measures",
+          "nodeLineageTag": "5e7833fb-7b0f-4b98-8bf6-985ec5ba36b1",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1085,
+            "y": 301
+          },
+          "nodeIndex": "RFM segments measures",
+          "nodeLineageTag": "443bc702-c03a-4c2a-b734-28dd6f8301a3",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1328,
+            "y": 190
+          },
+          "nodeIndex": "Repeat drivers measures",
+          "nodeLineageTag": "11492d49-8ec4-4eab-b130-1942b7b16427",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1330,
+            "y": 305
+          },
+          "nodeIndex": "CRM scenario measures",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 298,
+            "y": 395
+          },
+          "nodeIndex": "rfm_backtest",
+          "nodeLineageTag": "00e71e67-6d9f-4f12-91e7-9301f5ac2d26",
+          "size": {
+            "height": 288,
+            "width": 221
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 571,
+            "y": 253
+          },
+          "nodeIndex": "Incremental win-back",
+          "nodeLineageTag": "4881beb0-8d27-4974-9297-b95af9a0abd3",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1088,
+            "y": 467
+          },
+          "nodeIndex": "What If Measures",
+          "nodeLineageTag": "c245ad31-070c-4952-a653-3b000861bf3e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 829,
+            "y": 485.5
+          },
+          "nodeIndex": "Months since first",
+          "nodeLineageTag": "c9ac5b9b-27a0-46b7-a508-5bdf08d227e6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 15
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

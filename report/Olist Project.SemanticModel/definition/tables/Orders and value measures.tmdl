@@ -1,0 +1,75 @@
+table 'Orders and value measures'
+	lineageTag: 095e56f4-bdfd-4df7-bff5-4c084ba47827
+
+	measure Purchases = COUNTROWS ( purchase_orders )
+		formatString: 0
+		lineageTag: f5e161eb-94c4-49f0-b3ac-d23a53c807d5
+
+	measure 'Sales value' = SUM ( purchase_orders[order_value] )
+		lineageTag: 64f61167-43ec-4b9f-81b6-5ed0872cad56
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg order value' = DIVIDE ( [Sales value], [Purchases] )
+		lineageTag: ac96c16a-6e1e-44cf-b88e-bf1b8e657e77
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value (reported cohorts)' =
+			
+			CALCULATE ( [Sales value], dim_customer[is_reported_cohort] = TRUE () )
+		lineageTag: f08d0bdf-8780-4089-a29d-9d4893449133
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Repeat customer value share' =
+			
+			DIVIDE (
+			    CALCULATE ( [Value (reported cohorts)], dim_customer[is_repeat] = TRUE () ),
+			    [Value (reported cohorts)]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7f20320b-ebe8-49a7-bbd5-1d1315974ed9
+
+	measure 'Repeat purchase value share' =
+			
+			DIVIDE (
+			    CALCULATE ( [Value (reported cohorts)], purchase_orders[purchase_day_number] >= 2 ),
+			    [Value (reported cohorts)]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0779bc75-9337-483b-959d-7496cf309035
+
+	measure 'Avg repeat purchase value' =
+			
+			CALCULATE (
+			    [Avg order value],
+			    dim_customer[is_reported_cohort] = TRUE (),
+			    purchase_orders[purchase_day_number] >= 2
+			)
+		lineageTag: d2737e4a-0740-4701-89d2-25b31d219271
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: dcca7eef-bd31-4b63-aa58-9b90e9097e2c
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Orders and value measures' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,33 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["purchase_orders","dim_customer","dim_date","cohort_retention","repeat_drivers","Customers and repeat rate measures","Orders and value measures","Cohort retention measures","RFM segments measures","Repeat drivers measures","CRM scenario measures","rfm_backtest","What If Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table purchase_orders
+ref table dim_customer
+ref table dim_date
+ref table cohort_retention
+ref table repeat_drivers
+ref table 'Customers and repeat rate measures'
+ref table 'Orders and value measures'
+ref table 'Cohort retention measures'
+ref table 'RFM segments measures'
+ref table 'Repeat drivers measures'
+ref table 'CRM scenario measures'
+ref table rfm_backtest
+ref table 'Incremental win-back'
+ref table 'What If Measures'
+ref table 'Months since first'
+
+ref cultureInfo pt-BR
+

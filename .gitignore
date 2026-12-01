@@ -1,0 +1,17 @@
+# Raw data is CC BY-NC-SA 4.0 and must not be uploaded. Download it from Kaggle.
+data/
+*.zip
+
+# Power BI: cache.abf holds the imported data; localSettings.json is per machine
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix
+
+# One-time local utility, not part of the project
+scripts/reset_postgres_password.ps1
+
+# Local tools and editors
+.claude/
+.vscode/
+*.pbix.bak
+Thumbs.db

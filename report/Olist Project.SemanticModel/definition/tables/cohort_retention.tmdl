@@ -1,0 +1,62 @@
+table cohort_retention
+	lineageTag: 1d0a32df-a01c-45c6-a3ed-d077057a059a
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: db6c0914-3390-43d5-97c3-3e7900dd40d4
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column months_since_first
+		dataType: int64
+		formatString: 0
+		lineageTag: 7853293b-2f06-47e0-b42b-c8ad4a6b8bbd
+		summarizeBy: none
+		sourceColumn: months_since_first
+
+		annotation SummarizationSetBy = Automatic
+
+	column cohort_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f558a97-7a3d-4f9a-bd96-3042687f5658
+		summarizeBy: sum
+		sourceColumn: cohort_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e436b86-9a0b-42cd-a4b5-e293efd9ac0c
+		summarizeBy: sum
+		sourceColumn: active_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column retention_pct
+		dataType: double
+		lineageTag: 6ec5f1d7-dfe1-4cfe-bacc-6415e3f63d5e
+		summarizeBy: sum
+		sourceColumn: retention_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition cohort_retention = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost", "olist"),
+				    analytics_cohort_retention = Fonte{[Schema="analytics",Item="cohort_retention"]}[Data]
+				in
+				    analytics_cohort_retention
+

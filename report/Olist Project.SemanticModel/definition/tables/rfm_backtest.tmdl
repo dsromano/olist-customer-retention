@@ -1,0 +1,105 @@
+table rfm_backtest
+	lineageTag: 00e71e67-6d9f-4f12-91e7-9301f5ac2d26
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0994af8e-152f-4497-a4b8-54d45f460062
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column segment
+		dataType: string
+		lineageTag: 38031b5d-7ac8-4019-bf97-0417c52f550d
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 51fa3102-f52d-42be-adaf-7f52c6b42700
+		summarizeBy: sum
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column returned_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f87c3e7-a0c9-4ac2-b789-7c359c1ee27f
+		summarizeBy: sum
+		sourceColumn: returned_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_rate_pct
+		dataType: double
+		lineageTag: 45cf944a-2d67-4ef5-a013-529506d25306
+		summarizeBy: none
+		sourceColumn: return_rate_pct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_low_pct
+		dataType: double
+		lineageTag: b0944584-ecf2-4438-8b8d-b313d7a43688
+		summarizeBy: none
+		sourceColumn: ci_low_pct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_high_pct
+		dataType: double
+		lineageTag: 8022659f-ac5c-4fe5-a450-e11521475c56
+		summarizeBy: none
+		sourceColumn: ci_high_pct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column return_value
+		dataType: double
+		lineageTag: 2540ad0e-0a7d-43a6-a4f6-0e3bbf322a8e
+		summarizeBy: sum
+		sourceColumn: return_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column value_per_returner
+		dataType: double
+		lineageTag: fdd0f976-2ffe-4127-a57c-ee9c63cf8db3
+		summarizeBy: none
+		sourceColumn: value_per_returner
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition rfm_backtest = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "olist"),
+				    analytics_rfm_backtest = Source{[Schema="analytics",Item="rfm_backtest"]}[Data]
+				in
+				    analytics_rfm_backtest
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

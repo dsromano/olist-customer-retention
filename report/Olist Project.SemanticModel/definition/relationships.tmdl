@@ -1,0 +1,12 @@
+relationship AutoDetected_3c0cd20e-f469-4fa2-8fa1-a89e2c6873b7
+	fromColumn: purchase_orders.customer_unique_id
+	toColumn: dim_customer.customer_unique_id
+
+relationship 8085a763-7f08-3549-a9a2-b0d73438b59e
+	fromColumn: purchase_orders.purchase_date
+	toColumn: dim_date.date
+
+relationship 51a20263-a791-1630-53e7-022bfad44ea9
+	fromColumn: cohort_retention.months_since_first
+	toColumn: 'Months since first'.Month
+
