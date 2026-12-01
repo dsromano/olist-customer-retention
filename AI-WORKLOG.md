@@ -127,3 +127,16 @@ How this project was built with AI agents: what the AI did, and what André chec
 - **AI did:** wrote the README (answer first, report pages, method, how to reproduce, definitions, limitations, how AI was used) and added an MIT license for the code. It kept a one-time local utility script out of the repo. It copied the report project again after Power BI was closed and compared every file by hash: 94 of 94 matched. It reviewed the 6 page screenshots and found that the page 5 subtitle said "3 tests" while the page and the README describe 2 tests plus category as a test stratum. It pointed the README image links to the real file names, marked the screenshots as CC BY-NC-SA (they come from the data), and replaced local folder paths in 2 script comments with relative paths.
 - **André checked or changed:** chose the MIT license, chose to leave the utility script out, asked for the second copy check, exported the 6 screenshots, and changed the page 5 subtitle in Power BI himself.
 - **Result:** the repo is ready for its first commit: 110 files, all text except the 6 screenshots. The raw data, the Power BI data cache and the local settings are excluded.
+
+### 2026-12-01 · Publish the repo
+- **André asked:** a last privacy and security check, then the first commit and a public GitHub repo.
+- **AI did:** scanned the 110 files for secrets, personal details, local paths, row-level data and image metadata (none found), made the first commit, created the public repo and pushed it. It checked that GitHub has the same 110 files, that no excluded file was uploaded, and that the README shows all 6 page images.
+- **André checked or changed:** asked for the extra check before the commit, reviewed the file list, and approved the commit and the push.
+- **Result:** the project is public, with code, report and documentation, and without the raw data.
+
+## Project summary
+- **Steps:** 22 logged steps from 2026-11-19 to 2026-12-01.
+- **What the AI did:** proposed the dataset and question; wrote the load scripts, the SQL views and 25 validation checks; recomputed the key numbers with a second tool (DuckDB); designed the Power BI model, measures and page specs; drafted the CRM recommendations and revised them after 2 external review rounds; checked every page from screenshots; wrote the README; and ran the privacy checks before publishing.
+- **What André did:** chose the project and approved every metric definition; ran every script on his own database; built the whole Power BI report himself; caught mismatches between numbers; rejected or changed several AI suggestions on layout and text; asked for the external reviews; and approved each commit.
+- **AI mistakes found and fixed:** a left-censoring error in the first analysis window, a page title the data did not support, a layout grid with the wrong width, and a Power BI fix that did not work. Each one is in its entry above.
+- **Time saved:** about 15–25 hours compared with doing the SQL, checks and documentation by hand. This is a rough estimate, not a measurement.
